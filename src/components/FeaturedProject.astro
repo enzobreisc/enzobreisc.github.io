@@ -1,0 +1,174 @@
+---
+import { Image } from 'astro:assets';
+import icon from '../assets/projects/releia-icon.png';
+import screenshot from '../assets/projects/releia-home.png';
+import { contentByLocale } from '../content';
+import type { Locale } from '../content/types';
+import { releia } from '../data/profile';
+import { formatMonth } from '../lib/formatMonth';
+import { findRepositoryStats } from '../lib/github';
+
+interface Props {
+    locale: Locale;
+}
+
+const { locale } = Astro.props;
+const { featured } = contentByLocale[locale];
+const { version, commitCount } = await findRepositoryStats(releia.repository);
+const releaseLine = [version, commitCount && `${commitCount} ${featured.commits}`]
+    .filter(Boolean)
+    .join(' · ');
+---
+
+<article id="projects" class="section featured">
+    <div class="details">
+        <div class="title">
+            <Image src={icon} alt="" width={38} height={38} densities={[1, 2]} />
+            <h2>{releia.name}</h2>
+        </div>
+        <p class="release mono">
+            {releaseLine && <span>{releaseLine}</span>}
+            <span>
+                {featured.since} {formatMonth(releia.startedAt, locale)}
+            </span>
+        </p>
+        <p class="stack mono">{releia.stack}</p>
+        <div class="actions">
+            <a class="button button-primary" href={releia.demoUrl}>
+                {featured.openDemo}
+            </a>
+            <a class="button" href={`https://github.com/${releia.repository}`}>
+                {featured.sourceCode}
+            </a>
+        </div>
+    </div>
+    <div class="showcase">
+        <p class="summary">{featured.summary}</p>
+        <ul class="highlights">
+            {featured.highlights.map((highlight) => (
+                <li>{highlight}</li>
+            ))}
+        </ul>
+        <div class="preview">
+            <Image
+                src={screenshot}
+                alt={featured.screenshotAlt}
+                widths={[480, 808, 1440]}
+                sizes="(max-width: 860px) 460px, 808px"
+            />
+        </div>
+    </div>
+</article>
+
+<style>
+    .featured {
+        padding-bottom: 40px;
+    }
+
+    .details {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 14px;
+        padding-right: 40px;
+    }
+
+    .title {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+    }
+
+    h2 {
+        font-size: 30px;
+        font-weight: 600;
+        letter-spacing: -0.02em;
+    }
+
+    .release {
+        display: flex;
+        flex-direction: column;
+    }
+
+    .actions {
+        display: flex;
+        gap: 10px;
+    }
+
+    .showcase {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        min-width: 0;
+    }
+
+    .summary {
+        font-size: 18px;
+    }
+
+    .preview {
+        height: 320px;
+        padding: 32px 0 0 32px;
+        overflow: hidden;
+        border-radius: var(--radius-large);
+        background: var(--color-panel);
+    }
+
+    .preview img {
+        width: 100%;
+        height: auto;
+        border-radius: var(--radius-large) 0 0 0;
+        box-shadow: 0 24px 60px rgb(0 0 0 / 45%);
+    }
+
+    @media (max-width: 860px) {
+        .featured {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .details,
+        .showcase {
+            display: contents;
+        }
+
+        .title {
+            order: 1;
+        }
+
+        .release {
+            order: 2;
+        }
+
+        .preview {
+            order: 3;
+            height: 210px;
+            padding: 24px 0 0 24px;
+        }
+
+        .preview img {
+            width: max(100%, 460px);
+            max-width: none;
+        }
+
+        .summary {
+            order: 4;
+            font-size: 16px;
+        }
+
+        .highlights {
+            order: 5;
+        }
+
+        .stack {
+            order: 6;
+        }
+
+        .actions {
+            order: 7;
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+    }
+</style>

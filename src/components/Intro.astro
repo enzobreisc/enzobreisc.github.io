@@ -1,0 +1,117 @@
+---
+import { contentByLocale } from '../content';
+import type { Locale } from '../content/types';
+import { profile } from '../data/profile';
+
+interface Props {
+    locale: Locale;
+}
+
+const { intro } = contentByLocale[Astro.props.locale];
+const [firstName, lastName] = profile.name.split(' ');
+---
+
+<section class="intro">
+    <div class="text">
+        <h1>
+            {firstName} <span>{lastName}</span>
+        </h1>
+        <p class="headline">{intro.headline}</p>
+    </div>
+    <p class="facts mono">
+        <span class="secondary">{intro.focus}</span>
+        <span class="secondary">{intro.school}</span>
+        <span>{profile.city}</span>
+    </p>
+    <div class="contacts">
+        <a class="button" href={profile.githubUrl}>
+            GitHub
+        </a>
+        <a class="button" href={`mailto:${profile.email}`}>
+            {profile.email}
+        </a>
+    </div>
+</section>
+
+<style>
+    .intro {
+        display: grid;
+        grid-template-columns: var(--label-column) minmax(0, 1fr);
+        grid-template-areas:
+            'facts text'
+            'facts contacts';
+        grid-template-rows: auto 1fr;
+        row-gap: 18px;
+        padding-block: 64px 56px;
+    }
+
+    .text {
+        grid-area: text;
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    h1 {
+        font-size: 72px;
+        font-weight: 500;
+        letter-spacing: -0.045em;
+        line-height: 1;
+    }
+
+    .headline {
+        max-width: 720px;
+        color: var(--color-lead);
+        font-size: 21px;
+        line-height: 1.5;
+    }
+
+    .facts {
+        grid-area: facts;
+        display: flex;
+        flex-direction: column;
+    }
+
+    .contacts {
+        grid-area: contacts;
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-start;
+        align-content: flex-start;
+        gap: 10px;
+    }
+
+    @media (max-width: 860px) {
+        .intro {
+            grid-template-columns: minmax(0, 1fr);
+            grid-template-areas:
+                'text'
+                'facts'
+                'contacts';
+            row-gap: 16px;
+            padding-block: 36px;
+        }
+
+        h1 {
+            font-size: 46px;
+        }
+
+        h1 span {
+            display: block;
+        }
+
+        .headline {
+            font-size: 17px;
+        }
+
+        .secondary {
+            display: none;
+        }
+
+        .contacts {
+            flex-direction: column;
+            flex-wrap: nowrap;
+            align-items: stretch;
+        }
+    }
+</style>

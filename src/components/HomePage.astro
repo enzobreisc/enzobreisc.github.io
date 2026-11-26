@@ -1,0 +1,33 @@
+---
+import type { Locale } from '../content/types';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Contact from './Contact.astro';
+import Education from './Education.astro';
+import Experience from './Experience.astro';
+import FeaturedProject from './FeaturedProject.astro';
+import Intro from './Intro.astro';
+import OtherProjects from './OtherProjects.astro';
+import Technologies from './Technologies.astro';
+import TopBar from './TopBar.astro';
+
+interface Props {
+    locale: Locale;
+}
+
+const { locale } = Astro.props;
+---
+
+<BaseLayout locale={locale}>
+    <TopBar locale={locale} />
+    <main class="container">
+        <Intro locale={locale} />
+        <FeaturedProject locale={locale} />
+        <OtherProjects locale={locale} />
+        <Experience locale={locale} />
+        <Technologies locale={locale} />
+        <Education locale={locale} />
+    </main>
+    <div class="container">
+        <Contact locale={locale} />
+    </div>
+</BaseLayout>

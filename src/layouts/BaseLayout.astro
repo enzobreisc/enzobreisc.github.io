@@ -1,0 +1,42 @@
+---
+import '@fontsource-variable/instrument-sans';
+import '@fontsource/ibm-plex-mono/400.css';
+import '../styles/global.css';
+import { contentByLocale, pathByLocale } from '../content';
+import type { Locale } from '../content/types';
+
+interface Props {
+    locale: Locale;
+}
+
+const { locale } = Astro.props;
+const { meta } = contentByLocale[locale];
+const canonicalUrl = new URL(pathByLocale[locale], Astro.site);
+const alternates = Object.entries(pathByLocale).map(([language, path]) => ({
+    language,
+    url: new URL(path, Astro.site),
+}));
+---
+
+<!doctype html>
+<html lang={locale}>
+    <head>
+        <meta charset="utf-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1" />
+        <title>{meta.title}</title>
+        <meta name="description" content={meta.description} />
+        <meta name="theme-color" content="#101113" />
+        <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+        <link rel="canonical" href={canonicalUrl} />
+        {alternates.map(({ language, url }) => (
+            <link rel="alternate" hreflang={language} href={url} />
+        ))}
+        <meta property="og:type" content="website" />
+        <meta property="og:title" content={meta.title} />
+        <meta property="og:description" content={meta.description} />
+        <meta property="og:url" content={canonicalUrl} />
+    </head>
+    <body>
+        <slot />
+    </body>
+</html>
