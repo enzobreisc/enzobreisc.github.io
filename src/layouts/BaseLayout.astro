@@ -12,6 +12,7 @@ interface Props {
 const { locale } = Astro.props;
 const { meta } = contentByLocale[locale];
 const canonicalUrl = new URL(pathByLocale[locale], Astro.site);
+const socialImageUrl = new URL(meta.socialImage.path, Astro.site);
 const alternates = Object.entries(pathByLocale).map(([language, path]) => ({
     language,
     url: new URL(path, Astro.site),
@@ -35,6 +36,11 @@ const alternates = Object.entries(pathByLocale).map(([language, path]) => ({
         <meta property="og:title" content={meta.title} />
         <meta property="og:description" content={meta.description} />
         <meta property="og:url" content={canonicalUrl} />
+        <meta property="og:image" content={socialImageUrl} />
+        <meta property="og:image:width" content="1200" />
+        <meta property="og:image:height" content="630" />
+        <meta property="og:image:alt" content={meta.socialImage.alt} />
+        <meta name="twitter:card" content="summary_large_image" />
     </head>
     <body>
         <slot />

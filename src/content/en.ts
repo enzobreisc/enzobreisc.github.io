@@ -5,6 +5,10 @@ export const english: SiteContent = {
         title: 'Enzo Breischatt · Full stack developer',
         description:
             'Web and desktop applications with Laravel, Next.js, React and TypeScript. Projects, experience and contact.',
+        socialImage: {
+            path: '/social-en.png',
+            alt: 'Enzo Breischatt, full stack developer, and the home screen of the releia app',
+        },
     },
     navigation: {
         sectionsLabel: 'Sections',

@@ -11,6 +11,10 @@ export interface SiteContent {
     meta: {
         title: string;
         description: string;
+        socialImage: {
+            path: string;
+            alt: string;
+        };
     };
     navigation: {
         sectionsLabel: string;
