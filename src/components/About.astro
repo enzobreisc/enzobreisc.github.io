@@ -1,0 +1,116 @@
+---
+import { contentByLocale } from '../content';
+import type { Locale } from '../content/types';
+import { profile, projectIds } from '../data/profile';
+import BrandStrip from './BrandStrip.astro';
+import ProjectWordmark from './ProjectWordmark.astro';
+
+interface Props {
+    locale: Locale;
+}
+
+const { about, projects } = contentByLocale[Astro.props.locale];
+---
+
+<section id="about" class="chapter chapter-surface">
+    <div class="container chapter-body">
+        <h2 class="chapter-title">{about.title}</h2>
+        <div class="split">
+            <p class="facts mono">
+                <span>{profile.city}</span>
+                <span>{about.degree}</span>
+                <span>{about.university}</span>
+                <span>{about.studyPeriod}</span>
+            </p>
+            <p class="statement">{about.statement}</p>
+        </div>
+        <div class="stories">
+            {projectIds.map((id) => (
+                <div class="story">
+                    <BrandStrip project={id} />
+                    <h3>
+                        <ProjectWordmark project={id} />
+                    </h3>
+                    <p>{projects[id].story}</p>
+                </div>
+            ))}
+        </div>
+        <div class="split">
+            <h3 class="work-title">{about.workTitle}</h3>
+            <p class="work">{about.work}</p>
+        </div>
+    </div>
+</section>
+
+<style>
+    .statement {
+        max-width: 860px;
+        font-size: 30px;
+        letter-spacing: -0.015em;
+        line-height: 1.45;
+    }
+
+    .stories {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 64px;
+        padding-left: var(--label-column);
+    }
+
+    .story {
+        --lockup-height: 32px;
+        --wordmark-size: 31px;
+
+        display: flex;
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    .story h3 {
+        display: flex;
+        align-items: center;
+        height: 34px;
+    }
+
+    .story p,
+    .work {
+        color: var(--color-secondary);
+        font-size: 18px;
+    }
+
+    .work {
+        max-width: 760px;
+    }
+
+    .work-title {
+        font-size: 22px;
+        font-weight: 600;
+    }
+
+    @media (max-width: 1100px) {
+        .stories {
+            gap: 32px;
+            padding-left: 0;
+        }
+    }
+
+    @media (max-width: 860px) {
+        .statement {
+            font-size: 20px;
+        }
+
+        .stories {
+            grid-template-columns: minmax(0, 1fr);
+            gap: 36px;
+        }
+
+        .story p,
+        .work {
+            font-size: 16px;
+        }
+
+        .work-title {
+            font-size: 19px;
+        }
+    }
+</style>

@@ -13,7 +13,13 @@ export const english: SiteContent = {
     navigation: {
         sectionsLabel: 'Sections',
         languageLabel: 'Language',
-        sections: { projects: 'projects', experience: 'experience', contact: 'contact' },
+        sections: {
+            releia: 'releia',
+            'lance-a-lance': 'lance a lance',
+            about: 'about',
+            experience: 'experience',
+            contact: 'contact',
+        },
     },
     intro: {
         headline:
@@ -21,58 +27,104 @@ export const english: SiteContent = {
         focus: 'Full stack · Laravel',
         school: 'Univali · Computer Science',
     },
-    featured: {
-        summary:
-            'A Mac app that turns the physical books you read into data, all local and offline.',
-        highlights: [
-            'Books added by ISBN or title, with shelves, tags and a reading queue.',
-            'Sessions, progress and highlights, straight from the menu bar.',
-            'Phone PWA sharing the Mac database over Tailscale, plus a lock screen widget.',
-            'Heatmap, yearly recap and suggestions that explain why.',
-        ],
-        screenshotAlt: 'releia home screen',
-        openDemo: 'Open demo',
+    projects: {
         sourceCode: 'Source',
         commits: 'commits',
         since: 'since',
+        releia: {
+            shortcut: 'Reading app for Mac',
+            claim: 'Your reading history, as a heatmap.',
+            kind: 'Mac app',
+            summary:
+                'A Mac app that turns the physical books you read into data, all local and offline.',
+            highlights: [
+                'Books added by ISBN or title, with three data sources, fallback and cache.',
+                'Sessions, progress and highlights, straight from the menu bar.',
+                'Phone PWA sharing the Mac database over Tailscale, plus a lock screen widget.',
+                'Heatmap, yearly recap and suggestions that explain why, with free-text requests interpreted by local AI.',
+            ],
+            screenshotAlts: { primary: 'releia home screen', secondary: 'releia statistics' },
+            openProject: 'Open demo',
+            story: 'I missed a practical way to keep track of all the books I had. I joined cataloging with a system of notes and statistics.',
+        },
+        'lance-a-lance': {
+            shortcut: 'Chess analysis in the browser',
+            claim: 'Where your games slip away.',
+            kind: 'Web',
+            note: 'Stockfish in the browser · no server',
+            summary:
+                'A chess game analyzer that shows where the advantage slipped away, running entirely in the browser.',
+            highlights: [
+                'Imports from Lichess, Chess.com or a PGN file.',
+                'Results for each opening, by color and by variation.',
+                'Advantage chart, engine lines and accuracy for each side.',
+                'No sign-up: games and analyses stay in your browser.',
+            ],
+            screenshotAlts: {
+                primary: 'A game analysis in lance a lance',
+                secondary: 'Openings in lance a lance',
+            },
+            openProject: 'Open site',
+            story: 'Analyzing your own games, understanding openings and other points is complicated on the chess platforms available. The project is new and will still gain new areas.',
+        },
     },
-    otherProjects: {
-        title: 'other projects',
-        trilha: {
-            name: 'trilha',
-            summary:
-                'Desktop app to follow a study roadmap topic by topic, with session logs and reviews after 7 and 30 days.',
-        },
-        fuelPrices: {
-            name: 'Preço na Bomba',
-            summary:
-                'Where fuel is cheapest in Brazil. Weekly ETL and a dashboard over open data from ANP, the national fuel agency. In progress.',
-        },
+    about: {
+        title: 'About',
+        degree: 'BSc in Computer Science',
+        university: 'Universidade do Vale do Itajaí (Univali)',
+        studyPeriod: '2026 – 2030 (expected)',
+        statement:
+            'I started programming as a teenager, to solve math problems. I built releia and lance a lance in areas I have cared about since I was a kid, solving problems in each of them.',
+        workTitle: 'At work',
+        work: 'I like to keep the environment organized: tests, operations and data in order, CI/CD and attention to performance.',
     },
     experience: {
-        title: 'experience',
-        role: 'Radiology SaaS · Full Stack Developer',
+        title: 'Professional experience',
         period: 'Feb 2026 – present',
-        summary: 'AI-assisted radiology reporting platform.',
-        highlights: [
-            'Report editor with AI-assisted generation and voice dictation.',
-            'Authentication, Google sign-in and plan-based usage limits.',
-            'Admin panel, notifications and automated emails.',
-            'CI checks, tests and access control reviews.',
+        role: 'Full Stack Developer',
+        company: 'Radiology SaaS, an AI-assisted radiology reporting platform',
+        summary: 'My current job, since February 2026, from the interface to the database.',
+        areas: [
+            {
+                title: 'Report editor',
+                description: 'I built the platform editor, with voice dictation and AI generation.',
+            },
+            {
+                title: 'APIs and database',
+                description:
+                    'I created the Next.js APIs used by the web and mobile apps and modeled the PostgreSQL database with Supabase.',
+            },
+            {
+                title: 'Integrations',
+                description:
+                    'I integrated payments with Asaas, automated emails with Resend and AI flows with n8n.',
+            },
+            {
+                title: 'Accounts and administration',
+                description:
+                    'I built the admin panel, managing users, plans and leads, as well as Google sign-in, plan-based usage limits and notifications.',
+            },
+            {
+                title: 'Security and quality',
+                description:
+                    'I strengthened security with access control (RLS), measures related to the LGPD data protection law and automated tests in CI.',
+            },
         ],
     },
     technologies: {
-        title: 'technologies',
+        title: 'Technologies',
+        claim: 'From the database to the app window.',
         groups: {
-            backEnd: 'Back end',
             frontEnd: 'Front end',
+            backEnd: 'Back end',
+            data: 'Data',
             desktop: 'Desktop',
             tools: 'Tools and others',
         },
     },
-    education: {
-        title: 'education',
-        degree: 'BSc in Computer Science, Universidade do Vale do Itajaí (Univali)',
-        period: '2026 – 2030 (expected)',
+    contact: {
+        title: 'Contact',
+        openGithub: 'Open GitHub',
+        sendEmail: 'Send email',
     },
 };

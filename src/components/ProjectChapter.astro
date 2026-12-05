@@ -1,0 +1,181 @@
+---
+import { Image } from 'astro:assets';
+import lanceAnalysis from '../assets/projects/lance-a-lance-analysis.png';
+import lanceOpenings from '../assets/projects/lance-a-lance-openings.png';
+import releiaHome from '../assets/projects/releia-home.png';
+import releiaStats from '../assets/projects/releia-stats.png';
+import { contentByLocale } from '../content';
+import type { Locale, ProjectId } from '../content/types';
+import { projects } from '../data/profile';
+import { formatMonth } from '../lib/formatMonth';
+import { findRepositoryStats } from '../lib/github';
+import ProjectWordmark from './ProjectWordmark.astro';
+
+interface Props {
+    locale: Locale;
+    project: ProjectId;
+}
+
+const { locale, project } = Astro.props;
+const content = contentByLocale[locale].projects;
+const copy = content[project];
+const { repository, siteUrl, startedAt, stack } = projects[project];
+const screenshots = {
+    releia: { primary: releiaHome, secondary: releiaStats },
+    'lance-a-lance': { primary: lanceAnalysis, secondary: lanceOpenings },
+}[project];
+
+async function describeRelease(): Promise<string> {
+    const { version, commitCount } = await findRepositoryStats(repository);
+
+    return [version, commitCount && `${commitCount} ${content.commits}`]
+        .filter(Boolean)
+        .join(' · ');
+}
+
+const note = project === 'lance-a-lance' ? content[project].note : await describeRelease();
+const status = [note, `${content.since} ${formatMonth(startedAt, locale)}`]
+    .filter(Boolean)
+    .join(' · ');
+---
+
+<section id={project} class:list={['chapter', `brand-${project}`]}>
+    <div class="container chapter-body">
+        <h2 class="wordmark">
+            <ProjectWordmark project={project} />
+        </h2>
+        <p class="claim">{copy.claim}</p>
+        <div class="screens">
+            <div class="screen">
+                <Image
+                    class="primary"
+                    src={screenshots.primary}
+                    alt={copy.screenshotAlts.primary}
+                    widths={[520, 960, 1040, 1440, 1920]}
+                    sizes="(max-width: 860px) 520px, 960px"
+                />
+            </div>
+            <div class="screen extra">
+                <Image
+                    class="secondary"
+                    src={screenshots.secondary}
+                    alt={copy.screenshotAlts.secondary}
+                    widths={[680, 1360]}
+                    sizes="680px"
+                />
+            </div>
+        </div>
+        <div class="split">
+            <div class="details">
+                <p class="facts mono">
+                    <span>{copy.kind}</span>
+                    <span>{status}</span>
+                    <span>{stack}</span>
+                </p>
+                <div class="actions paired">
+                    <a class="button button-primary" href={siteUrl}>
+                        {copy.openProject}
+                    </a>
+                    <a class="button" href={`https://github.com/${repository}`}>
+                        {content.sourceCode}
+                    </a>
+                </div>
+            </div>
+            <div class="description">
+                <p class="summary">{copy.summary}</p>
+                <ul class="highlights">
+                    {copy.highlights.map((highlight) => (
+                        <li>{highlight}</li>
+                    ))}
+                </ul>
+            </div>
+        </div>
+    </div>
+</section>
+
+<style>
+    .wordmark {
+        --lockup-height: 60px;
+        --wordmark-size: 68px;
+    }
+
+    .screens {
+        display: grid;
+        grid-template-columns: minmax(0, 2fr) minmax(0, 1fr);
+        gap: 16px;
+    }
+
+    .screen {
+        height: 520px;
+        padding: 40px 0 0 40px;
+        overflow: hidden;
+        border-radius: var(--radius-large);
+        background: var(--brand-panel);
+    }
+
+    .screen img {
+        max-width: none;
+        height: auto;
+        border-radius: var(--radius-large) 0 0 0;
+        box-shadow: 0 24px 60px rgb(0 0 0 / 45%);
+    }
+
+    .screen .primary {
+        width: 960px;
+    }
+
+    .screen .secondary {
+        width: 680px;
+    }
+
+    .details {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 14px;
+        padding-right: 40px;
+    }
+
+    .description {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+    }
+
+    .summary {
+        font-size: 20px;
+    }
+
+    @media (max-width: 860px) {
+        .wordmark {
+            --lockup-height: 40px;
+            --wordmark-size: 34px;
+        }
+
+        .screens {
+            grid-template-columns: minmax(0, 1fr);
+        }
+
+        .screen {
+            height: 230px;
+            padding: 20px 0 0 20px;
+        }
+
+        .screen .primary {
+            width: 520px;
+        }
+
+        .extra {
+            display: none;
+        }
+
+        .details {
+            align-items: stretch;
+            padding-right: 0;
+        }
+
+        .summary {
+            font-size: 16px;
+        }
+    }
+</style>

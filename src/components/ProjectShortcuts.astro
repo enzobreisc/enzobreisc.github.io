@@ -1,0 +1,98 @@
+---
+import { Image } from 'astro:assets';
+import lanceIcon from '../assets/projects/lance-a-lance-icon.svg';
+import releiaIcon from '../assets/projects/releia-icon.png';
+import { contentByLocale } from '../content';
+import type { Locale, ProjectId } from '../content/types';
+import { projectIds, projects } from '../data/profile';
+
+interface Props {
+    locale: Locale;
+}
+
+const content = contentByLocale[Astro.props.locale].projects;
+const icons: Record<ProjectId, ImageMetadata> = {
+    releia: releiaIcon,
+    'lance-a-lance': lanceIcon,
+};
+---
+
+<ul>
+    {projectIds.map((id) => (
+        <li>
+            <a class={`brand-${id}`} href={`#${id}`}>
+                <Image src={icons[id]} alt="" width={44} height={44} densities={[1, 2]} />
+                <span>
+                    <strong>{projects[id].name} ↓</strong>
+                    <span class="about">{content[id].shortcut}</span>
+                </span>
+            </a>
+        </li>
+    ))}
+</ul>
+
+<style>
+    ul {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 16px;
+        padding: 0;
+        list-style: none;
+    }
+
+    a {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        height: 100%;
+        padding: 24px 28px;
+        border-radius: var(--radius-large);
+        background: var(--brand-panel);
+        transition: translate 150ms;
+    }
+
+    a:hover {
+        text-decoration: none;
+        translate: 0 -2px;
+    }
+
+    img {
+        border-radius: 10px;
+    }
+
+    a > span {
+        display: flex;
+        flex-direction: column;
+    }
+
+    strong {
+        font-size: 24px;
+        font-weight: 600;
+        letter-spacing: -0.02em;
+    }
+
+    .about {
+        color: var(--color-secondary);
+    }
+
+    @media (max-width: 860px) {
+        ul {
+            grid-template-columns: minmax(0, 1fr);
+            gap: 10px;
+        }
+
+        a {
+            padding: 16px 20px;
+        }
+
+        strong {
+            font-size: 19px;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        a {
+            transition: none;
+        }
+    }
+</style>

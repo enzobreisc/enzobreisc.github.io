@@ -1,10 +1,21 @@
 export type Locale = 'pt-BR' | 'en';
 
-export type SectionId = 'projects' | 'experience' | 'contact';
+export type ProjectId = 'releia' | 'lance-a-lance';
+
+export type SectionId = ProjectId | 'about' | 'experience' | 'contact';
 
 export interface ProjectCopy {
-    name: string;
+    shortcut: string;
+    claim: string;
+    kind: string;
     summary: string;
+    highlights: string[];
+    screenshotAlts: {
+        primary: string;
+        secondary: string;
+    };
+    openProject: string;
+    story: string;
 }
 
 export interface SiteContent {
@@ -26,39 +37,47 @@ export interface SiteContent {
         focus: string;
         school: string;
     };
-    featured: {
-        summary: string;
-        highlights: string[];
-        screenshotAlt: string;
-        openDemo: string;
+    projects: {
         sourceCode: string;
         commits: string;
         since: string;
+        releia: ProjectCopy;
+        'lance-a-lance': ProjectCopy & { note: string };
     };
-    otherProjects: {
+    about: {
         title: string;
-        trilha: ProjectCopy;
-        fuelPrices: ProjectCopy;
+        degree: string;
+        university: string;
+        studyPeriod: string;
+        statement: string;
+        workTitle: string;
+        work: string;
     };
     experience: {
         title: string;
-        role: string;
         period: string;
+        role: string;
+        company: string;
         summary: string;
-        highlights: string[];
+        areas: {
+            title: string;
+            description: string;
+        }[];
     };
     technologies: {
         title: string;
+        claim: string;
         groups: {
-            backEnd: string;
             frontEnd: string;
+            backEnd: string;
+            data: string;
             desktop: string;
             tools: string;
         };
     };
-    education: {
+    contact: {
         title: string;
-        degree: string;
-        period: string;
+        openGithub: string;
+        sendEmail: string;
     };
 }

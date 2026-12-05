@@ -1,0 +1,72 @@
+---
+import { Image } from 'astro:assets';
+import lanceWord from '../assets/projects/lance-wordmark.png';
+import releiaLockup from '../assets/projects/releia-lockup.svg';
+import type { ProjectId } from '../content/types';
+import { projects } from '../data/profile';
+
+interface Props {
+    project: ProjectId;
+}
+
+const { project } = Astro.props;
+const { name } = projects[project];
+---
+
+{project === 'releia' ? (
+    <img
+        class="releia"
+        src={releiaLockup.src}
+        width={releiaLockup.width}
+        height={releiaLockup.height}
+        alt={name}
+    />
+) : (
+    <span class="lance" role="img" aria-label={name}>
+        <Image src={lanceWord} alt="" />
+        <span class="square">
+            <span>a</span>
+        </span>
+        <Image src={lanceWord} alt="" />
+    </span>
+)}
+
+<style>
+    .releia {
+        width: auto;
+        height: var(--lockup-height);
+    }
+
+    /* Proportions of the official lance a lance banner, relative to its type size. */
+    .lance {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.18em;
+        height: 0.9em;
+        font-size: var(--wordmark-size);
+    }
+
+    .lance img {
+        width: 2.23em;
+        height: auto;
+    }
+
+    .square {
+        display: flex;
+        align-items: flex-end;
+        justify-content: flex-end;
+        width: 0.78em;
+        height: 0.78em;
+        margin-top: 0.11em;
+        padding: 0 0.08em 0.04em 0;
+        border-radius: 0.1em;
+        background: var(--color-lance-square);
+        color: var(--color-lance-letter);
+        font-family: var(--font-mono);
+        line-height: 1;
+    }
+
+    .square span {
+        font-size: 0.45em;
+    }
+</style>

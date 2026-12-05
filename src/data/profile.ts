@@ -1,4 +1,4 @@
-import type { SiteContent } from '../content/types';
+import type { ProjectId, SiteContent } from '../content/types';
 
 export const profile = {
     name: 'Enzo Breischatt',
@@ -8,29 +8,40 @@ export const profile = {
     githubUrl: 'https://github.com/enzobreisc',
 } as const;
 
-export const releia = {
-    name: 'releia',
-    repository: 'enzobreisc/releia',
-    demoUrl: 'https://enzobreisc.github.io/releia/',
-    startedAt: new Date('2026-10-15T12:00:00Z'),
-    stack: 'Laravel, NativePHP, Inertia, React, TypeScript, SQLite',
-} as const;
+interface Project {
+    name: string;
+    repository: string;
+    siteUrl: string;
+    startedAt: Date;
+    stack: string;
+}
 
-export const trilha = {
-    repository: 'enzobreisc/trilha',
-    stack: 'Laravel, NativePHP, React',
-} as const;
+export const projects: Record<ProjectId, Project> = {
+    releia: {
+        name: 'releia',
+        repository: 'enzobreisc/releia',
+        siteUrl: 'https://enzobreisc.github.io/releia/',
+        startedAt: new Date('2026-10-15T12:00:00Z'),
+        stack: 'Laravel, NativePHP, Inertia, React, TypeScript, SQLite',
+    },
+    'lance-a-lance': {
+        name: 'lance a lance',
+        repository: 'enzobreisc/lance-a-lance',
+        siteUrl: 'https://enzobreisc.github.io/lance-a-lance/',
+        startedAt: new Date('2026-11-26T12:00:00Z'),
+        stack: 'TypeScript, React, Vite, Stockfish, chess.js, IndexedDB',
+    },
+};
 
-export const fuelPrices = {
-    repository: 'enzobreisc/preconabomba',
-    stack: 'Python, Astro',
-} as const;
+export const projectIds = Object.keys(projects) as ProjectId[];
 
-export const experienceStack = 'Next.js, React, TypeScript, Supabase (PostgreSQL), Redis, Vercel';
+export const experienceStack =
+    'Next.js, React, TypeScript, PostgreSQL, Supabase, Redis, Vercel, n8n';
 
 export const technologies: Record<keyof SiteContent['technologies']['groups'], string> = {
-    backEnd: 'Laravel, PHP, MySQL, PostgreSQL, SQLite, Supabase, Docker',
-    frontEnd: 'React, Next.js, TypeScript, JavaScript, Tailwind, Vite',
+    frontEnd: 'TypeScript, JavaScript, React, Next.js, Tailwind CSS, Vite',
+    backEnd: 'Node.js, PHP, Laravel, REST APIs',
+    data: 'PostgreSQL, Supabase (RLS), Redis, SQLite, MySQL',
     desktop: 'NativePHP, Electron',
-    tools: 'Git, GitHub, Linux, Vercel, Figma, C++',
+    tools: 'Git, GitHub Actions, Vercel, Docker, Vitest, Pest, n8n, Linux, Figma, C++',
 };

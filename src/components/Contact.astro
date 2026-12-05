@@ -2,42 +2,56 @@
 import { contentByLocale } from '../content';
 import type { Locale } from '../content/types';
 import { profile } from '../data/profile';
+import ProjectShortcuts from './ProjectShortcuts.astro';
 
 interface Props {
     locale: Locale;
 }
 
-const { navigation } = contentByLocale[Astro.props.locale];
+const { locale } = Astro.props;
+const { contact } = contentByLocale[locale];
 ---
 
-<footer id="contact" class="section">
-    <h2 class="label">{navigation.sections.contact}</h2>
-    <div>
-        <a href={`mailto:${profile.email}`}>{profile.email}</a>
-        <a href={profile.githubUrl}>GitHub ↗</a>
+<footer id="contact" class="chapter">
+    <div class="container chapter-body">
+        <h2 class="chapter-title">{contact.title}</h2>
+        <a class="email" href={`mailto:${profile.email}`}>
+            {profile.email}
+        </a>
+        <div class="actions">
+            <a class="button button-primary" href={profile.githubUrl}>
+                {contact.openGithub}
+            </a>
+            <a class="button" href={`mailto:${profile.email}`}>
+                {contact.sendEmail}
+            </a>
+        </div>
+        <div class="shortcuts">
+            <ProjectShortcuts locale={locale} />
+        </div>
     </div>
 </footer>
 
 <style>
-    footer {
-        padding-block: 32px 48px;
-    }
-
-    div {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: space-between;
-        align-items: baseline;
-        gap: 8px 16px;
-        font-size: 28px;
-        letter-spacing: -0.02em;
+    .email {
+        align-self: flex-start;
+        font-size: 48px;
+        letter-spacing: -0.03em;
+        line-height: 1.2;
         overflow-wrap: anywhere;
     }
 
+    .shortcuts {
+        margin-top: 24px;
+    }
+
     @media (max-width: 860px) {
-        div {
-            flex-direction: column;
+        .email {
             font-size: 20px;
+        }
+
+        .shortcuts {
+            margin-top: 8px;
         }
     }
 </style>
