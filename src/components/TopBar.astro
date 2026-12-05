@@ -16,7 +16,7 @@ const languages: { locale: Locale; label: string }[] = [
 ];
 ---
 
-<header>
+<header data-topbar>
     <div class="container bar">
         <a class="handle" href={pathByLocale[locale]}>
             {profile.handle}
@@ -41,15 +41,23 @@ const languages: { locale: Locale; label: string }[] = [
     </div>
 </header>
 
+<script>
+    import { followChapter } from '../lib/followChapter';
+
+    const header = document.querySelector<HTMLElement>('[data-topbar]');
+
+    if (header) {
+        followChapter(header);
+    }
+</script>
+
 <style>
     header {
         position: sticky;
         top: 0;
         z-index: 1;
-        background: var(--color-surface);
-        border-bottom: 1px solid var(--color-line-strong);
-        font-family: var(--font-mono);
-        font-size: 13px;
+        background: var(--bar-background, var(--color-background));
+        transition: background-color 200ms;
     }
 
     .bar {
@@ -62,6 +70,9 @@ const languages: { locale: Locale; label: string }[] = [
 
     .handle {
         grid-area: handle;
+        font-size: 18px;
+        font-weight: 600;
+        letter-spacing: -0.02em;
     }
 
     .sections {
@@ -71,28 +82,39 @@ const languages: { locale: Locale; label: string }[] = [
         color: var(--color-lead);
     }
 
+    .sections a {
+        white-space: nowrap;
+        text-underline-offset: 8px;
+        text-decoration-thickness: 2px;
+    }
+
+    .sections a[aria-current] {
+        color: var(--color-text);
+        text-decoration-line: underline;
+        text-decoration-color: var(--bar-accent, var(--color-text));
+    }
+
     .languages {
         grid-area: languages;
         display: flex;
-        gap: 2px;
-        padding: 3px;
-        border: 1px solid var(--color-line-strong);
-        border-radius: var(--radius-small);
+        font-family: var(--font-mono);
+        font-size: 12px;
     }
 
     .languages a {
-        padding: 2px 12px;
-        border-radius: 5px;
-        color: var(--color-lead);
+        padding-inline: 8px;
+        color: var(--color-muted);
+        text-underline-offset: 6px;
+        text-decoration-thickness: 2px;
+    }
+
+    .languages a + a {
+        border-left: 1px solid var(--color-line-strong);
     }
 
     .languages a[aria-current] {
-        background: var(--color-text);
-        color: var(--color-background);
-    }
-
-    .sections a {
-        white-space: nowrap;
+        color: var(--color-text);
+        text-decoration-line: underline;
     }
 
     @media (max-width: 1100px) {
@@ -129,9 +151,15 @@ const languages: { locale: Locale; label: string }[] = [
             justify-content: space-between;
             gap: 8px;
             overflow-x: auto;
-            font-size: 12px;
-            border-top: 1px solid var(--color-line-strong);
+            border-top: 1px solid var(--color-hairline);
+            font-size: 13.5px;
             line-height: 44px;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        header {
+            transition: none;
         }
     }
 </style>

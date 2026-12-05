@@ -8,6 +8,7 @@
     --color-lead: #a6abb3;
     --color-muted: #8d929b;
     --color-line-button: #4a4e55;
+    --color-hairline: rgb(255 255 255 / 7%);
 
     --color-releia-background: #06080c;
     --color-releia-panel: #141c2b;
@@ -133,11 +134,13 @@ img {
 .brand-releia {
     --brand-background: var(--color-releia-background);
     --brand-panel: var(--color-releia-panel);
+    --brand-accent: var(--color-heat-3);
 }
 
 .brand-lance-a-lance {
     --brand-background: var(--color-lance-background);
     --brand-panel: var(--color-lance-panel);
+    --brand-accent: var(--color-lance-square);
 }
 
 .mono {
