@@ -7,7 +7,7 @@ export const portuguese: SiteContent = {
             'Aplicações web e desktop com Laravel, Next.js, React e TypeScript. Projetos, experiência e contato.',
         socialImage: {
             path: '/social-pt-br.png',
-            alt: 'Enzo Breischatt, desenvolvedor full stack, e a tela inicial do app releia',
+            alt: 'Enzo Breischatt, desenvolvedor full stack, e telas dos projetos releia e lance a lance',
         },
     },
     navigation: {
