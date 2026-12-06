@@ -39,7 +39,7 @@ export const english: SiteContent = {
                 'A Mac app that turns the physical books you read into data, all local and offline.',
             highlights: [
                 'Books added by ISBN or title, with three data sources, fallback and cache.',
-                'Sessions, progress and highlights, straight from the menu bar.',
+                'Record the page you stopped on straight from the home screen, with an optional timer, or from the menu bar.',
                 'Phone PWA sharing the Mac database over Tailscale, plus a lock screen widget.',
                 'Heatmap, yearly recap and suggestions that explain why, with free-text requests interpreted by local AI.',
             ],
