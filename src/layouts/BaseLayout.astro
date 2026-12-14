@@ -4,6 +4,7 @@ import '@fontsource/ibm-plex-mono/400.css';
 import '../styles/global.css';
 import { contentByLocale, pathByLocale } from '../content';
 import type { Locale } from '../content/types';
+import { profile } from '../data/profile';
 
 interface Props {
     locale: Locale;
@@ -17,6 +18,16 @@ const alternates = Object.entries(pathByLocale).map(([language, path]) => ({
     language,
     url: new URL(path, Astro.site),
 }));
+const structuredData = {
+    '@context': 'https://schema.org',
+    '@type': 'Person',
+    name: profile.name,
+    jobTitle: meta.jobTitle,
+    url: new URL(pathByLocale['pt-BR'], Astro.site).href,
+    image: socialImageUrl.href,
+    sameAs: [profile.githubUrl],
+    address: { '@type': 'PostalAddress', addressLocality: profile.city, addressCountry: 'BR' },
+};
 ---
 
 <!doctype html>
@@ -33,6 +44,8 @@ const alternates = Object.entries(pathByLocale).map(([language, path]) => ({
             <link rel="alternate" hreflang={language} href={url} />
         ))}
         <meta property="og:type" content="website" />
+        <meta property="og:site_name" content={profile.name} />
+        <meta property="og:locale" content={locale.replace('-', '_')} />
         <meta property="og:title" content={meta.title} />
         <meta property="og:description" content={meta.description} />
         <meta property="og:url" content={canonicalUrl} />
@@ -41,6 +54,10 @@ const alternates = Object.entries(pathByLocale).map(([language, path]) => ({
         <meta property="og:image:height" content="630" />
         <meta property="og:image:alt" content={meta.socialImage.alt} />
         <meta name="twitter:card" content="summary_large_image" />
+        <meta name="twitter:title" content={meta.title} />
+        <meta name="twitter:description" content={meta.description} />
+        <meta name="twitter:image" content={socialImageUrl} />
+        <script type="application/ld+json" set:html={JSON.stringify(structuredData)} />
     </head>
     <body>
         <slot />

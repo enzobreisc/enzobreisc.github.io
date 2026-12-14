@@ -5,6 +5,7 @@ export const english: SiteContent = {
         title: 'Enzo Breischatt · Full stack developer',
         description:
             'Web and desktop applications with Laravel, Next.js, React and TypeScript. Projects, experience and contact.',
+        jobTitle: 'Full stack developer',
         socialImage: {
             path: '/social-en.png',
             alt: 'Enzo Breischatt, full stack developer, and screens of the releia and lance a lance projects',

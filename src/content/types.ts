@@ -22,6 +22,7 @@ export interface SiteContent {
     meta: {
         title: string;
         description: string;
+        jobTitle: string;
         socialImage: {
             path: string;
             alt: string;

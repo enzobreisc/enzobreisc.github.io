@@ -5,6 +5,7 @@ export const portuguese: SiteContent = {
         title: 'Enzo Breischatt · Desenvolvedor full stack',
         description:
             'Aplicações web e desktop com Laravel, Next.js, React e TypeScript. Projetos, experiência e contato.',
+        jobTitle: 'Desenvolvedor full stack',
         socialImage: {
             path: '/social-pt-br.png',
             alt: 'Enzo Breischatt, desenvolvedor full stack, e telas dos projetos releia e lance a lance',
