@@ -39,6 +39,7 @@ export const portuguese: SiteContent = {
                 'App para Mac que transforma os livros físicos que você lê em dados, tudo local e offline.',
             highlights: [
                 'Cadastro por ISBN ou título, com três fontes de dados, reserva e cache.',
+                'Estante com prateleiras livres, arrastando os livros para elas, e escaneamento de lombadas a partir de foto com correção de perspectiva.',
                 'Registro da página em que você parou direto na tela inicial, com cronômetro opcional, ou pela barra de menus.',
                 'PWA no celular com o mesmo banco do Mac via Tailscale, e widget na tela bloqueada.',
                 'Mapa de calor, resumo do ano e sugestões explicadas, com pedidos em texto livre interpretados por IA local.',
