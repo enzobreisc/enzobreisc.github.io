@@ -43,7 +43,8 @@ export const portuguese: SiteContent = {
                 'Estante com prateleiras livres, arrastando os livros para elas, e escaneamento de lombadas a partir de foto com correção de perspectiva.',
                 'Registro da página em que você parou direto na tela inicial, com cronômetro opcional, ou pela barra de menus.',
                 'PWA no celular com o mesmo banco do Mac via Tailscale, e widget na tela bloqueada.',
-                'Mapa de calor, resumo do ano e sugestões explicadas, com pedidos em texto livre interpretados por IA local.',
+                'Mapa de calor, resumo do ano e sugestões explicadas.',
+                'Assistente em chat sobre toda a biblioteca, com modelo local (Ollama): lê livros, notas e estatísticas e só altera dados depois da sua confirmação.',
             ],
             screenshotAlts: {
                 primary: 'Tela inicial do releia',
